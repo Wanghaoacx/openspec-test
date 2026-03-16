@@ -15,6 +15,9 @@ public class TradeController {
 
     private final TradeService tradeService;
 
+    /**
+     * Create order - creates order and deducts inventory
+     */
     @PostMapping("/orders")
     public Result<Order> createOrder(@RequestHeader("X-User-Id") Long userId,
                                      @RequestBody Map<String, Long> request) {
@@ -23,6 +26,18 @@ public class TradeController {
         return Result.success(order);
     }
 
+    /**
+     * Query order status - for frontend polling
+     */
+    @GetMapping("/orders/{orderId}/status")
+    public Result<Integer> getOrderStatus(@PathVariable Long orderId) {
+        Integer status = tradeService.getOrderStatus(orderId);
+        return Result.success(status);
+    }
+
+    /**
+     * Pay order - called by frontend after order is created
+     */
     @PostMapping("/payment")
     public Result<Void> payOrder(@RequestHeader("X-User-Id") Long userId,
                                  @RequestBody Map<String, Long> request) {
@@ -31,6 +46,9 @@ public class TradeController {
         return Result.success();
     }
 
+    /**
+     * Cancel order - only for unpaid orders
+     */
     @DeleteMapping("/orders/{id}")
     public Result<Void> cancelOrder(@RequestHeader("X-User-Id") Long userId,
                                     @PathVariable Long id) {

@@ -92,6 +92,15 @@ public class TradeServiceImpl implements TradeService {
     }
 
     @Override
+    public Integer getOrderStatus(Long orderId) {
+        Order order = orderMapper.selectById(orderId);
+        if (order == null) {
+            return null;
+        }
+        return order.getStatus();
+    }
+
+    @Override
     @Transactional
     public void payOrder(Long userId, Long orderId) {
         Order order = orderMapper.selectById(orderId);
